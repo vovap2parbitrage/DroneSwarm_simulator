@@ -13,8 +13,6 @@
 #include "Wall.h"
 #include "FileManager.h"
 
-// ---------- Battery ----------
-
 TEST(Battery, DischargeReducesLevelBy25) {
     Battery b(26.0);
     b.discharge();
@@ -28,8 +26,6 @@ TEST(Battery, LevelNeverGoesNegative) {
     EXPECT_DOUBLE_EQ(b.getBatteryLevel(), 0.0);
 }
 
-// ---------- GPS ----------
-
 TEST(GPS, MoveUpDecreasesY) {
     GPS g(5, 6);
     g.move(Direction::Up);
@@ -42,8 +38,6 @@ TEST(GPS, CannotGoBelowZeroOnX) {
     for (int i = 0; i < 10; i++) g.move(Direction::Left);
     EXPECT_EQ(g.getX(), 0);
 }
-
-// ---------- Map (mediator) ----------
 
 TEST(Map, MoveToEmptyCellIsAllowed) {
     auto m = std::make_shared<Map>(5, 5);
@@ -87,8 +81,6 @@ TEST(Map, RegisteringTwoEntitiesInOneCellThrows) {
     EXPECT_THROW(m->registerEntity(&b), std::runtime_error);
 }
 
-// ---------- Drone ----------
-
 TEST(Drone, MovesOneCellTowardTargetAndSpendsBattery) {
     auto m = std::make_shared<Map>(3, 3);
     DroneSpawner ds(m.get());
@@ -100,7 +92,7 @@ TEST(Drone, MovesOneCellTowardTargetAndSpendsBattery) {
 
     EXPECT_EQ(d->get_X(), 1);
     EXPECT_EQ(d->get_Y(), 2);
-    EXPECT_EQ(d->getBatteryLevel(), 275);  // scout starts at 300, -25 per step
+    EXPECT_EQ(d->getBatteryLevel(), 275);
 }
 
 TEST(Drone, DiagonalTargetIsRejected) {
@@ -121,8 +113,6 @@ TEST(Drone, DoesNotMoveWithEmptyBattery) {
     EXPECT_EQ(d->get_Y(), 1);
 }
 
-// ---------- ArmorDecorator ----------
-
 TEST(ArmorDecorator, AbsorbsFirstHitAndBreaksOnSecond) {
     auto m = std::make_shared<Map>(5, 5);
     DroneSpawner ds(m.get());
@@ -137,8 +127,6 @@ TEST(ArmorDecorator, AbsorbsFirstHitAndBreaksOnSecond) {
     armored.toBreak();
     EXPECT_FALSE(armored.getStatus());
 }
-
-// ---------- Serialization ----------
 
 TEST(Wall, SerializeWritesBothCoordinates) {
     Wall w(3, 7);
