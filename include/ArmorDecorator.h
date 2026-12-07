@@ -6,7 +6,6 @@
 class ArmorDecorator : public IEntity {
     private:
     std::unique_ptr<IEntity> wrapee;
-    bool isUnbroken = true;
 
     public:
     ArmorDecorator(std::unique_ptr<IEntity> d) : wrapee(std::move(d)) {}

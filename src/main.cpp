@@ -1,20 +1,12 @@
 #include <iostream>
-#include <vector>
 #include <memory>
-#include <thread>
-#include <chrono>
-
-#include "di.hpp"
-#include "DI_Labels.h"
-#include "GPS.h"
-#include "Battery.h"
+#include <cstdlib>
 
 #include "ScoutDrone.h"
 #include "AttackerDrone.h"
 #include "DefenderDrone.h"
 #include "Wall.h"
 #include "Swarm_manager.h"
-#include "DroneTypes.h"
 #include "DroneSpawner.h"
 #include "Map.h"
 #include "Render.h"
@@ -76,7 +68,7 @@ int main() {
                 std::cin >> targetX >> targetY;
                 if(entity->get_X() != targetX and entity->get_Y() != targetY) {std::cout << "Drone can move only horizontally and vertically\n"; break; }
                 entity->setTarget(targetX , targetY);
-                system("cls");
+                system("clear");
 
                 int remState_X = entity->get_X();
                 int remState_Y = entity->get_Y();
@@ -94,14 +86,14 @@ int main() {
             }
             case 2: {
                 fileM.save(e_manager);
-                system("cls");
+                system("clear");
                 break;
             }
             case 3: {
                 map->clearMap();
                 e_manager.clearSwarm();
                 fileM.load(e_manager , spawner , map);
-                system("cls");
+                system("clear");
                 break;
             }
             default: {

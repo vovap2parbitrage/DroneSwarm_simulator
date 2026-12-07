@@ -1,6 +1,5 @@
 #pragma once
 #include <vector>
-#include "di.hpp"
 #include "IMediator.h"
 #include "Interface_IEntity.h"
 

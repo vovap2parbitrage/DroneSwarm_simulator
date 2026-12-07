@@ -20,6 +20,7 @@ bool Drone::checkDirection(Direction direction) {
         case Direction::Left: nextX--; break;
         case Direction::Up: nextY--; break;
         case Direction::Right: nextX++; break;
+        default: break;
     }
 
     return mediator->notifyMove(this , nextX , nextY);

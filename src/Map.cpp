@@ -1,8 +1,10 @@
 #include "Map.h"
 #include <iostream>
+#include <string>
+#include <stdexcept>
 
 bool Map::notifyMove(IEntity* sender , int targetX , int targetY) {
-    if(targetX < 0 or targetY < 0 or targetX >= grid[0].size() or targetY >= grid.size()) return false;
+    if(targetX < 0 or targetY < 0 or targetX >= static_cast<int>(grid[0].size()) or targetY >= static_cast<int>(grid.size())) return false;
     if(grid[targetY][targetX] == nullptr) {
         auto save = grid[sender->get_Y()][sender->get_X()];
         grid[sender->get_Y()][sender->get_X()] = nullptr;
@@ -26,7 +28,7 @@ void Map::registerEntity(IEntity* sender) {
 }
 
 IEntity* Map::getEntity(int x , int y) const {
-    if(x < 0 or y < 0 or x >= grid[0].size() or y >= grid.size()) {return nullptr; }
+    if(x < 0 or y < 0 or x >= static_cast<int>(grid[0].size()) or y >= static_cast<int>(grid.size())) {return nullptr; }
     return grid[y][x];
 }
 

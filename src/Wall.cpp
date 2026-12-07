@@ -18,4 +18,4 @@ bool Wall::setTarget(int x , int y) {
     return false;
 }
 
-std::string Wall::serialize() {return "Wall " + std::to_string(x) + " " + std::to_string(x) + "\n"; }
+std::string Wall::serialize() {return "Wall " + std::to_string(x) + " " + std::to_string(y) + "\n"; }

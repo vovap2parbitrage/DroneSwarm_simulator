@@ -3,7 +3,9 @@
 #include <fstream>
 #include "Swarm_manager.h"
 #include "DroneSpawner.h"
+#include "ArmorDecorator.h"
 #include "Map.h"
+#include "Wall.h"
 
 class FileManager {
     private:
